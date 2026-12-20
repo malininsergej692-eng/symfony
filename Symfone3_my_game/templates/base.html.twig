@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Каталог игр{% endblock %}</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+            nav a { margin-right: 15px; }
+            table { border-collapse: collapse; background: white; }
+            th, td { border: 1px solid #ccc; padding: 6px 10px; }
+            .flash { padding: 10px; margin: 10px 0; border-radius: 4px; }
+            .flash-success { background: #c8f7c5; }
+            .flash-warning { background: #ffe3a3; }
+            .flash-danger { background: #f7c5c5; }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <a href="{{ path('app_game_index') }}">Игры</a>
+            <a href="{{ path('app_genre_index') }}">Жанры</a>
+            <a href="{{ path('app_platform_index') }}">Платформы</a>
+        </nav>
+
+        {# Вывод системных сообщений #}
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="flash flash-{{ type }}">{{ message }}</div>
+            {% endfor %}
+        {% endfor %}
+
+        {% block body %}{% endblock %}
+    </body>
+</html>

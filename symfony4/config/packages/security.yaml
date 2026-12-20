@@ -1,0 +1,10 @@
+security:
+    # В приложении нет входа и разделения пользователей по ролям.
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        main:
+            lazy: true
+            security: false

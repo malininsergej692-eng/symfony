@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Создать склад{% endblock %}
+
+{% block body %}
+    <h2>Создать склад</h2>
+
+    {% if errors|length > 0 %}
+        <ul>
+            {% for error in errors %}
+                <li>{{ error.message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post" action="{{ path('app_warehouse_new') }}">
+        <p>
+            <label for="name">Название склада</label><br>
+            <input id="name" name="name" type="text" value="{{ warehouse.name }}" required>
+        </p>
+        <p>
+            <label for="address">Адрес</label><br>
+            <input id="address" name="address" type="text" value="{{ warehouse.address }}" required>
+        </p>
+        <button type="submit">Создать склад</button>
+        <a href="{{ path('app_home') }}">Отмена</a>
+    </form>
+{% endblock %}
